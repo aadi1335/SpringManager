@@ -51,4 +51,11 @@ public class PageController {
     public String PreferencePage() {
         return "PreferencePage";
     }
+
+
+    // page for uesr
+    @GetMapping("/user/buy-item")
+    public String ShoppingPage() {
+        return "ShoppingPage";
+    }
 }

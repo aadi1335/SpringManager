@@ -105,9 +105,7 @@ function renderTable(list) {
             <td style="text-align:right;">$${Number(p.price).toFixed(2)}</td>
             <td style="text-align:right;">${p.stock}</td>
             <td>
-                <span class="status-badge status-${escapeHtml(p.status)}">
-                    ${escapeHtml(p.status)}
-                </span>
+                ${escapeHtml(p.status)}
             </td>
             <td style="text-align:right;">
                 <button class="btn-icon" onclick="editProduct(${p.id})" aria-label="Edit">
@@ -121,12 +119,6 @@ function renderTable(list) {
     `).join('');
 }
 
-// ===================================================================
-// CREATE / UPDATE / DELETE
-// These override the local-only versions defined in ProductPage.jsp's
-// inline script, since this file (product.js) loads after it — the
-// later function declaration wins in the global scope.
-// ===================================================================
 
 // ===== SAVE PRODUCT (CREATE via POST, EDIT via PUT) =====
 async function saveProduct(e) {
