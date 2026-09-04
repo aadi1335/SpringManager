@@ -1,7 +1,15 @@
 package com.aadi1335.ProductManager.models;
 
-import jakarta.persistence.*;
 import java.time.LocalDateTime;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
 @Table(
@@ -25,6 +33,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private String userRole;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -33,10 +44,11 @@ public class User {
     }
 
     // Constructor
-    public User(String name, String email, String password) {
+    public User(String name, String email, String password, String userRole) {
         this.name = name;
         this.email = email;
         this.password = password;
+        this.userRole = userRole;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -65,6 +77,15 @@ public class User {
     public void setName(String name) {
         this.name = name;
     }
+
+    public void setUserRole(String userRole) {
+        this.userRole = userRole;
+    }
+
+    public String getUserRole() {
+        return userRole;
+    }
+    
 
     public String getEmail() {
         return email;

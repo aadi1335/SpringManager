@@ -1,15 +1,18 @@
 package com.aadi1335.ProductManager.controller;
 
-import com.aadi1335.ProductManager.models.User;
-import com.aadi1335.ProductManager.repository.UserRepository;
+import java.util.Map;
+import java.util.Optional;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Map;
-import java.util.Optional;
+import com.aadi1335.ProductManager.models.User;
+import com.aadi1335.ProductManager.repository.UserRepository;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -26,8 +29,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequest request) {
         // Basic validation
-        if (request.email() == null || request.email().isBlank()
-                || request.password() == null || request.password().isBlank()) {
+        if (request.email() == null || request.email().isBlank() || request.password() == null || request.password().isBlank()) {
 
             return ResponseEntity
                     .badRequest()
@@ -43,7 +45,6 @@ public class AuthController {
                         request.email().trim().toLowerCase()
                 );
 
-        // Don't reveal whether email exists
         if (userOptional.isEmpty()) {
 
             return ResponseEntity
@@ -61,7 +62,6 @@ public class AuthController {
                 request.password(),
                 user.getPassword()
         )) {
-
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
                     .body(Map.of(
@@ -78,7 +78,8 @@ public class AuthController {
                         "user", Map.of(
                                 "id", user.getId(),
                                 "name", user.getName(),
-                                "email", user.getEmail()
+                                "email", user.getEmail(),
+                                "role", user.getUserRole()
                         )
                 )
         );
@@ -138,6 +139,7 @@ public class AuthController {
         user.setName(name);
         user.setEmail(email);
         user.setPassword(hashedPassword);
+        user.setUserRole("user");
 
         // Save user
         User savedUser = userRepository.save(user);
@@ -150,7 +152,8 @@ public class AuthController {
                         "user", Map.of(
                                 "id", savedUser.getId(),
                                 "name", savedUser.getName(),
-                                "email", savedUser.getEmail()
+                                "email", savedUser.getEmail(),
+                                "role", savedUser.getUserRole()
                         )
                 ));
     }

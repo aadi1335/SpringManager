@@ -125,8 +125,12 @@
               sessionStorage.setItem("authenticated", "true");
 
               // Redirect after successful login
-              window.location.href = "/home";
-
+              
+              if(data.user.role == "admin") {
+                window.location.href = "/home";
+              } else {
+                window.location.href = "/user/buy-item";
+              }
               return;
             }
 

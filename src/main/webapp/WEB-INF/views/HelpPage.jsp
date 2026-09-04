@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SpringManager</title>
     <link rel="stylesheet" href="/css/HelpPage.css">
-    <link rel="stylesheet" href="../css/OrderPage.css">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 </head>
@@ -21,24 +20,7 @@
     <main class="main-content">
 
         <!-- Header -->
-        <header class="header">
-            <div class="header-left">
-                <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <h1>Help Center</h1>
-            </div>
-            <div class="header-right">
-                <button class="btn-icon" aria-label="Notifications">
-                    <i class="fas fa-bell"></i>
-                    <span class="badge">3</span>
-                </button>
-                <button class="btn-icon" aria-label="Messages">
-                    <i class="fas fa-envelope"></i>
-                </button>
-                <div class="header-avatar">JD</div>
-            </div>
-        </header>
+        <jsp:include page="components/AdminTopBar.jsp" />
 
         <!-- Page Content -->
         <section class="page-content">

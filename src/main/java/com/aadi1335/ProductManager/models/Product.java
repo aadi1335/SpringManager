@@ -24,17 +24,21 @@ public class Product {
     private Integer stock;
 
     @Column(nullable = false)
+    private String description;
+
+    @Column(nullable = false)
     private String status;
     public Product() {
     }
 
     // Constructor
-    public Product(String name, String category, BigDecimal price, Integer stock, String status) {
+    public Product(String name, String category, BigDecimal price, Integer stock, String status, String description) {
         this.name = name;
         this.category = category;
         this.price = price;
         this.stock = stock;
         this.status = status;
+        this.description = description;
     }
 
     public Integer getId() {
@@ -69,6 +73,10 @@ public class Product {
         this.price = price;
     }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     public Integer getStock() {
         return stock;
     }
@@ -83,5 +91,9 @@ public class Product {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getDescription() {
+        return description;
     }
 }

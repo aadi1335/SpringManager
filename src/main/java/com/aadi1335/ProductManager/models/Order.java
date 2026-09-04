@@ -9,68 +9,97 @@ public class Order {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer orderId;
 
     @Column(nullable = false)
-    private String customer;
+    private Integer quantity;
 
     @Column(nullable = false)
-    private LocalDateTime orderDate;
+    private String paymentMode;
 
     @Column(nullable = false)
-    private Double total;
+    private String orderStatus;
 
     @Column(nullable = false)
-    private String status;
+    private LocalDateTime date;
+
+    // Link order to user
+    @ManyToOne
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
+
+    // Link order to product
+    @ManyToOne
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
 
     // Default constructor
     public Order() {
     }
 
-    public Order(String customer, LocalDateTime orderDate, Double total, String status) {
-        this.customer = customer;
-        this.orderDate = orderDate;
-        this.total = total;
-        this.status = status;
+    public Order(Integer quantity, String paymentMode, String orderStatus,
+                 LocalDateTime date, User user, Product product) {
+        this.quantity = quantity;
+        this.paymentMode = paymentMode;
+        this.orderStatus = orderStatus;
+        this.date = date;
+        this.user = user;
+        this.product = product;
     }
 
-    public Integer getId() {
-        return id;
+    public Integer getOrderId() {
+        return orderId;
     }
 
-    public void setId(Integer id) {
-        this.id = id;
+    public void setOrderId(Integer orderId) {
+        this.orderId = orderId;
     }
 
-    public String getCustomer() {
-        return customer;
+    public Integer getQuantity() {
+        return quantity;
     }
 
-    public void setCustomer(String customer) {
-        this.customer = customer;
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 
-    public LocalDateTime getOrderDate() {
-        return orderDate;
+    public String getPaymentMode() {
+        return paymentMode;
     }
 
-    public void setOrderDate(LocalDateTime orderDate) {
-        this.orderDate = orderDate;
+    public void setPaymentMode(String paymentMode) {
+        this.paymentMode = paymentMode;
     }
 
-    public Double getTotal() {
-        return total;
+    public String getOrderStatus() {
+        return orderStatus;
     }
 
-    public void setTotal(Double total) {
-        this.total = total;
+    public void setOrderStatus(String orderStatus) {
+        this.orderStatus = orderStatus;
     }
 
-    public String getStatus() {
-        return status;
+    public LocalDateTime getDate() {
+        return date;
     }
 
-    public void setStatus(String status) {
-        this.status = status;
+    public void setDate(LocalDateTime date) {
+        this.date = date;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public Product getProduct() {
+        return product;
+    }
+
+    public void setProduct(Product product) {
+        this.product = product;
     }
 }

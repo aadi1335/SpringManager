@@ -23,32 +23,44 @@ public class PageController {
     }
     
     @GetMapping("/home")
-    public String HomePage() {
+    public String HomePage(Model model) {
+        model.addAttribute("pageTitle", "Home");
+        model.addAttribute("class", "active");
         return "HomePage";
     }
 
     @GetMapping("/home/product")
-    public String ProductPage() {
+    public String ProductPage(Model model) {
+        model.addAttribute("pageTitle", "Product");
+        model.addAttribute("class", "active");
         return "ProductPage";
     }
 
     @GetMapping("/home/order")
-    public String OrderPage() {
+    public String OrderPage(Model model) {
+        model.addAttribute("pageTitle", "Order");
+        model.addAttribute("class", "active");
         return "OrderPage";
     }
 
     @GetMapping("/home/analytics")
-    public String AnalyticsPage() {
+    public String AnalyticsPage(Model model) {
+        model.addAttribute("pageTitle", "Analytics");
+        model.addAttribute("class", "active");
         return "AnalyticsPage";
     }
 
     @GetMapping("/home/setting/help")
-    public String HelpPage() {
+    public String HelpPage(Model model) {
+        model.addAttribute("pageTitle", "Help");
+        model.addAttribute("class", "active");
         return "HelpPage";
     }
 
     @GetMapping("/home/setting/preference")
-    public String PreferencePage() {
+    public String PreferencePage(Model model) {
+        model.addAttribute("pageTitle", "Preferences");
+        model.addAttribute("class", "active");
         return "PreferencePage";
     }
 

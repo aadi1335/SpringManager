@@ -1,12 +1,3 @@
-// ===================================================================
-// product.js
-// Fetches product data from the API and renders it into the table
-// defined in ProductPage.jsp (#productTableBody).
-//
-// Exposes globals expected by the inline script in ProductPage.jsp:
-//   products, nextId, editingId, renderTable(list)
-// ===================================================================
-
 const API_URL = 'http://localhost:8080/api/products';
 
 // Global state used by ProductPage.jsp's inline script
@@ -48,13 +39,8 @@ async function fetchProducts() {
             status: item.status
         }));
 
-        // Keep nextId ahead of the highest existing id so newly
-        // added products (via the modal) don't collide with API ids
         nextId = products.reduce((max, p) => Math.max(max, p.id), 0) + 1;
 
-        // Use applyFilters() if it's available (defined in the JSP's
-        // inline script) so current search/status filters are respected;
-        // otherwise fall back to a plain renderTable().
         if (typeof applyFilters === 'function') {
             applyFilters();
         } else {
@@ -129,6 +115,7 @@ async function saveProduct(e) {
     const price = parseFloat(productPrice.value);
     const stock = parseInt(productStock.value);
     const status = productStatus.value;
+    const description = productDescription.value.trim();
 
     if (!name || !category || isNaN(price) || isNaN(stock)) {
         alert('Please fill in all fields correctly.');
@@ -136,7 +123,7 @@ async function saveProduct(e) {
     }
 
     const id = parseInt(productId.value);
-    const payload = { name, category, price, stock, status };
+    const payload = { name, category, price, stock, status, description };
 
     saveBtn.disabled = true;
     const originalBtnText = saveBtn.textContent;
